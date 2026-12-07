@@ -7,7 +7,7 @@ class Bullet {
 
   Bullet(float x, float y) {
     position = new PVector(x, y);
-    speed = new PVector(12, 0);
+    speed = new PVector(15, 0);
     
     bullet = loadImage("bullet.png");
   }

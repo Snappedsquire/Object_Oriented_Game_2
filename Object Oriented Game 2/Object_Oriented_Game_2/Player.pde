@@ -15,7 +15,7 @@ class Player {
   Player() {
     bullets = new ArrayList<Bullet>();
     playerPosition = new PVector(100, height/2);
-    playerSpeed = new PVector(0,5);
+    playerSpeed = new PVector(0,10);
     
     player = loadImage ("adventurer_hold1.png");
     gun = loadImage ("tabanca.png");
