@@ -2,6 +2,7 @@ import processing.sound.*;
 SoundFile music;
 SoundFile gunshot;
 SoundFile zombie_arrival;
+SoundFile zombie_death;
 
 Player player;
 ArrayList<Zombie> zombies;
@@ -18,6 +19,7 @@ void setup(){
   music.loop();
   gunshot = new SoundFile(this, "lmg_fire01.mp3");
   zombie_arrival = new SoundFile(this, "Roar2.wav");
+  zombie_death = new SoundFile(this, "zombie_death.mp3");
   
   player = new Player();
   zombies = new ArrayList<Zombie>();
@@ -51,7 +53,27 @@ void setup(){
   zombie_arrival.play();
   }
   }
+  checkCollisions();
   }
+  
+  void checkCollisions(){
+    for (int i = zombies.size()-1; i >= 0; i--) {
+    Zombie z = zombies.get(i);
+
+    for (int j = bullets.size()-1; j >= 0; j--) {
+      Bullet b = bullets.get(j);
+
+      if (dist(b.bulletPosition.x, b.bulletPosition.y, z.zombiePosition.x, z.zombiePosition.y) <= 50) {
+
+        zombies.remove(i);
+        bullets.remove(j);
+        zombie_death.play();
+
+       
+      }
+    }
+  }
+}
   void keyPressed(){
   player.playerKeyPresses();
   

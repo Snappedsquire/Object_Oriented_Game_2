@@ -2,21 +2,21 @@ class Bullet {
   
   PImage bullet;
   
-  PVector position;
-  PVector speed;
+  PVector bulletPosition;
+  PVector bulletSpeed;
 
   Bullet(float x, float y) {
-    position = new PVector(x, y);
-    speed = new PVector(15, 0);
+    bulletPosition = new PVector(x, y);
+    bulletSpeed = new PVector(15, 0);
     
     bullet = loadImage("bullet.png");
   }
 
   void bulletMove() {
-    position.add(speed);
+    bulletPosition.add(bulletSpeed);
   }
 
   void drawBullet() {
-    image(bullet, position.x, position.y);
+    image(bullet, bulletPosition.x, bulletPosition.y);
   }
 }
