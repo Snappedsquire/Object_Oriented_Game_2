@@ -22,9 +22,10 @@ class Player {
     player = loadImage ("adventurer_hold1.png");
     gun = loadImage ("tabanca.png");    
   }
-  //drawing the player
+  //drawing the player and gun
   void drawPlayer(){
     image(player, playerPosition.x, playerPosition.y);
+    //flipping gun image
     pushMatrix();
     translate(playerPosition.x, playerPosition.y);
     scale(-1,1);
@@ -58,6 +59,7 @@ class Player {
  }
     if (key == ' '){
       bullets.add(new Bullet(playerPosition.x + 60, playerPosition.y + 5));
+      //playing gunshot sound effect
       gunshot.play();
   }
 }

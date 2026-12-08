@@ -25,6 +25,7 @@ class Zombie {
     if (frameCount % 10 == 0) {
     zombieFrame = (zombieFrame + 1) % zombieHorde.length;
   }
+    //flipping zombie image
     pushMatrix();
     translate(zombiePosition.x, zombiePosition.y);
     scale(-1, 1);

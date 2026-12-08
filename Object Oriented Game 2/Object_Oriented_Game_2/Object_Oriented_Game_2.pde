@@ -1,3 +1,12 @@
+//zombie and player art from https://kenney.nl/assets/platformer-characters
+//gun art from https://opengameart.org/content/2d-pixel-weapons-0
+//gunshot sound effect from https://opengameart.org/content/light-machine-gun
+//music from https://opengameart.org/content/zombie-garden
+//zombie arrival sound effect from https://pixabay.com/sound-effects/horror-zombie-voice-growl-477834/
+//zombie death sound effect from https://opengameart.org/content/6-zombie-sounds
+//bullet art from https://opengameart.org/content/gun-and-bullet
+//game over and try again sound effects from https://opengameart.org/content/announcer-voice-pack-general-phrases-female
+
 //importing sound library
 import processing.sound.*;
 
@@ -12,10 +21,10 @@ SoundFile try_again;
 //declaring the player class
 Player player;
 
-//calling the zombie arraylist
+//declaring the zombie arraylist
 ArrayList<Zombie> zombies;
 
-//creating various timers
+//creating various timer floats
 float zombieTimer = 0;
 float zombieTimerLength = 120;
 float zombieHordeTimer = 0;
@@ -35,12 +44,13 @@ void setup(){
   
   //declaring music and sound effects
   music = new SoundFile(this, "Zombie Garden.mp3");
-  music.loop();
   gunshot = new SoundFile(this, "lmg_fire01.mp3");
   zombie_arrival = new SoundFile(this, "Roar2.wav");
   zombie_death = new SoundFile(this, "zombie_death.mp3");
   game_end = new SoundFile(this, "game_over.wav");
   try_again = new SoundFile(this, "try_again.wav");
+  //playing music on a loop
+  music.loop();
   
   //declaring player class and zombie arraylist
   player = new Player();
@@ -53,13 +63,12 @@ void setup(){
   if (endGame == true){
     background(0);
     zombies.clear();
-    music.stop();
-    
+    music.stop();    
     //setting end game sound to be played
     if (gameEndSoundPlayed == false){
       game_end.play();
       gameEndSoundPlayed = true;
-    }
+    }    
     //setting try again sound to be played
     tryAgainTimer +=1;
     if (tryAgainTimer > tryAgainTimerLength){
@@ -77,7 +86,8 @@ void setup(){
       music.loop();
     }
   }
-  else{
+  //when end game state is inactive
+  else{   
   //drawing player and bullets
   player.drawPlayer();
   player.playerMovement();
@@ -94,18 +104,20 @@ void setup(){
   a.drawZombie();
   a.zombieMove();
   }
+  
   //setting zombie horde spawn timer
   zombieHordeTimer +=1;
   if (zombieHordeTimer > zombieHordeTimerLength){
     for (int i = 0; i < 3; i++) {
     zombies.add(new Zombie());
     zombieHordeTimer = 0;
-  }
-  for (int i = zombies.size()-1; i >= 0; i--) {
+  }  
   //setting zombie horde arrival sound to play
+  for (int i = zombies.size()-1; i >= 0; i--) {
   zombie_arrival.play();
   }
   }
+  
   //setting zombies to trigger end game state
   for (int i = 0; i < zombies.size(); i++) {
     Zombie z = zombies.get(i);
@@ -113,10 +125,12 @@ void setup(){
     endGame = true;
   }
   }
+  
   //calling function to check collisions
   checkCollisions();
   }
   }
+  
   //constructing the check collisions function
   void checkCollisions(){
     for (int i = zombies.size()-1; i >= 0; i--) {
@@ -124,9 +138,9 @@ void setup(){
 
     for (int j = bullets.size()-1; j >= 0; j--) {
       Bullet b = bullets.get(j);
-
+      
+      //setting dist function to detect distance
       if (dist(b.bulletPosition.x, b.bulletPosition.y, z.zombiePosition.x, z.zombiePosition.y) <= 50) {
-
         zombies.remove(i);
         bullets.remove(j);
         //setting zombie death sound to play
@@ -137,8 +151,7 @@ void setup(){
 }
   void keyPressed(){
   //calling player movement keys
-  player.playerKeyPresses();
-  
+  player.playerKeyPresses();  
 }
 
 void keyReleased(){
