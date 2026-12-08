@@ -62,8 +62,18 @@ void setup(){
   //setting end game state
   if (endGame == true){
     background(0);
+    //clearing zombie arraylist
     zombies.clear();
-    music.stop();    
+    //clearing zombie arraylist
+    bullets.clear();
+    //stopping music
+    music.stop();   
+    //making game over text
+    textSize(200);
+    text("GAME OVER", 0, height/2);
+    //making try again text
+    textSize(50);
+    text("TRY AGAIN", width/2 - 100, height/2 +100);
     //setting end game sound to be played
     if (gameEndSoundPlayed == false){
       game_end.play();
@@ -151,10 +161,14 @@ void setup(){
 }
   void keyPressed(){
   //calling player movement keys
+  if (endGame == false){
   player.playerKeyPresses();  
+  }
 }
 
 void keyReleased(){
   //calling player movement key releases
+  if(endGame == false){
   player.playerKeyReleases();
+  }
 }
